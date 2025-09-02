@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Credit Page</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="credit-page">
+    <!-- Header -->
+    <div class="avatar-header">
+      <div class="avatar-left">
+        <img src="avatar.jpg" alt="Avatar" class="avatar-img" />
+        <span class="avatar-name">Username</span>
+      </div>
+      <button class="cart-btn">🛒</button>
+    </div>
+
+    <!-- Saldo -->
+    <div class="balance-section">Saldo Anda: Rp 150.000</div>
+
+    <!-- Pilihan Pembayaran -->
+    <div class="credit-content">
+      <h2 class="section-title">Pilih Metode Pembayaran</h2>
+      <ul class="payment-list">
+        <li>
+          <button class="payment-btn" onclick="openNavbar('bank')">Bank</button>
+        </li>
+        <li>
+          <button class="payment-btn" onclick="openNavbar('dana')">Dana</button>
+        </li>
+        <li>
+          <button class="payment-btn" onclick="openNavbar('gopay')">
+            GoPay
+          </button>
+        </li>
+        <li>
+          <button class="payment-btn" onclick="openNavbar('ovo')">OVO</button>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Navbar lama (tetap ada) -->
+    <nav class="bottom-nav">
+      <button class="nav-btn" data-link="menu.html">🏠</button>
+      <button class="nav-btn" data-link="search.html">🔍</button>
+      <button class="nav-btn" data-link="avatar.html" id="avatar-link">
+        <img src="img/avatar.jpg" alt="Avatar" class="avatar-icon" />
+      </button>
+      <button class="nav-btn" data-link="credit.html">💳</button>
+    </nav>
+
+    <!-- Navbar baru (slide up muncul saat pilih metode) -->
+    <div class="bottom-navbar" id="bottomNavbar">
+      <div class="navbar-content" id="navbarContent">
+        <!-- Konten detail pembayaran via JS -->
+      </div>
+      <button class="close-btn" onclick="closeNavbar()">Tutup</button>
+    </div>
+
+    <script>
+      // buka navbar baru
+      function openNavbar(method) {
+        const navbar = document.getElementById("bottomNavbar");
+        const content = document.getElementById("navbarContent");
+
+        let detail = "";
+        if (method === "bank") {
+          detail = "<h3>Transfer Bank</h3><p>Rek: 123456789 (BCA)</p>";
+        } else if (method === "dana") {
+          detail = "<h3>Dana</h3><p>No: 0812xxxxxxx</p>";
+        } else if (method === "gopay") {
+          detail = "<h3>GoPay</h3><p>No: 0857xxxxxxx</p>";
+        } else if (method === "ovo") {
+          detail = "<h3>OVO</h3><p>No: 0896xxxxxxx</p>";
+        }
+
+        content.innerHTML = detail;
+        navbar.classList.add("active");
+      }
+
+      // tutup navbar baru
+      function closeNavbar() {
+        const navbar = document.getElementById("bottomNavbar");
+        navbar.classList.remove("active");
+      }
+    </script>
+  </body>
+</html>
